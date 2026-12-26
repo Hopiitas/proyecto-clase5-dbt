@@ -1,0 +1,52 @@
+version: 2
+
+models:
+  - name: stg_pokemon
+    description: "Capa staging con los datos de Pokémon preparados desde PokeAPI."
+    columns:
+      - name: pokemon_id
+        description: "Identificador único del Pokémon."
+        data_tests:
+          - not_null
+          - unique
+
+      - name: pokemon_name
+        description: "Nombre del Pokémon."
+        data_tests:
+          - not_null
+
+  - name: stg_weather
+    description: "Capa staging con los datos meteorológicos preparados desde OpenWeather."
+    columns:
+      - name: observed_at
+        description: "Fecha y hora de observación en formato Unix."
+        data_tests:
+          - not_null
+
+      - name: location_id
+        description: "Identificador de la ubicación."
+        data_tests:
+          - not_null
+
+      - name: location_name
+        description: "Nombre de la ubicación."
+        data_tests:
+          - not_null
+
+  - name: int_pokemon
+    description: "Capa intermedia con conversiones y categorías analíticas de Pokémon."
+    columns:
+      - name: pokemon_id
+        description: "Identificador del Pokémon."
+        data_tests:
+          - not_null
+          - unique
+
+  - name: mart_pokemon
+    description: "Tabla final de Pokémon preparada para análisis."
+    columns:
+      - name: pokemon_id
+        description: "Identificador del Pokémon."
+        data_tests:
+          - not_null
+          - unique

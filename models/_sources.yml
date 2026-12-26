@@ -1,0 +1,15 @@
+
+version: 2
+
+sources:
+  - name: airbyte
+    description: "Fuentes de datos cargadas mediante Airbyte en MotherDuck."
+    database: airbyte_curso
+    schema: main
+
+    tables:
+      - name: pokemon
+        description: "Datos originales de Pokémon obtenidos desde PokeAPI."
+
+      - name: current_weather
+        description: "Datos meteorológicos obtenidos desde OpenWeather."
