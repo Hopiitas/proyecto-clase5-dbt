@@ -105,6 +105,10 @@ models:
         data_tests:
           - not_null
           - unique
+          - relationships:
+              arguments:
+                to: ref('int_pokemon')
+                field: pokemon_id
       - name: pokemon_name
         description: "Nombre del Pokémon."
       - name: height_cm
