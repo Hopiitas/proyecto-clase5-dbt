@@ -9,44 +9,119 @@ models:
         data_tests:
           - not_null
           - unique
-
       - name: pokemon_name
-        description: "Nombre del Pokémon."
+        description: "Nombre del Pokémon, en minúsculas y sin espacios sobrantes."
         data_tests:
           - not_null
+      - name: height
+        description: "Altura original de PokeAPI, en decímetros."
+      - name: weight
+        description: "Peso original de PokeAPI, en hectogramos."
+      - name: base_experience
+        description: "Experiencia base que otorga el Pokémon al ser derrotado."
+      - name: is_default
+        description: "Indica si es la forma principal de su especie."
+      - name: extracted_at
+        description: "Fecha y hora en que Airbyte extrajo el registro."
 
   - name: stg_weather
     description: "Capa staging con los datos meteorológicos preparados desde OpenWeather."
     columns:
       - name: observed_at
-        description: "Fecha y hora de observación en formato Unix."
+        description: "Fecha y hora de observación en formato Unix (segundos desde 1970)."
         data_tests:
           - not_null
-
       - name: location_id
-        description: "Identificador de la ubicación."
+        description: "Identificador de la ubicación en OpenWeather."
         data_tests:
           - not_null
-
       - name: location_name
-        description: "Nombre de la ubicación."
+        description: "Nombre de la ubicación devuelto por OpenWeather."
         data_tests:
           - not_null
+      - name: timezone
+        description: "Diferencia horaria con UTC, en segundos."
+      - name: visibility
+        description: "Visibilidad, en metros."
+      - name: temperature
+        description: "Temperatura del aire, en grados Celsius."
+        data_tests:
+          - not_null
+          - dbt_expectations.expect_column_values_to_be_between:
+              arguments:
+                min_value: -10
+                max_value: 50
+      - name: feels_like
+        description: "Sensación térmica, en grados Celsius."
+      - name: humidity
+        description: "Humedad relativa del aire, en porcentaje."
+        data_tests:
+          - not_null
+          - dbt_expectations.expect_column_values_to_be_between:
+              arguments:
+                min_value: 0
+                max_value: 100
+      - name: weather_description
+        description: "Descripción textual del estado del tiempo."
+      - name: latitude
+        description: "Latitud de la ubicación."
+      - name: longitude
+        description: "Longitud de la ubicación."
 
   - name: int_pokemon
     description: "Capa intermedia con conversiones y categorías analíticas de Pokémon."
     columns:
       - name: pokemon_id
-        description: "Identificador del Pokémon."
+        description: "Identificador único del Pokémon."
         data_tests:
           - not_null
           - unique
+      - name: pokemon_name
+        description: "Nombre del Pokémon."
+      - name: height
+        description: "Altura original, en decímetros."
+      - name: weight
+        description: "Peso original, en hectogramos."
+      - name: base_experience
+        description: "Experiencia base que otorga el Pokémon al ser derrotado."
+      - name: is_default
+        description: "Indica si es la forma principal de su especie."
+      - name: extracted_at
+        description: "Fecha y hora en que Airbyte extrajo el registro."
+      - name: height_cm
+        description: "Altura en centímetros (height * 10)."
+      - name: weight_kg
+        description: "Peso en kilogramos (weight / 10)."
+      - name: size_category
+        description: "Tamaño: Pequeno (hasta 50 cm), Mediano (hasta 150 cm) o Grande (más de 150 cm)."
+      - name: experience_category
+        description: "Experiencia: Baja (hasta 50), Media (hasta 100) o Alta (más de 100). Vacía si no hay experiencia base."
 
   - name: mart_pokemon
     description: "Tabla final de Pokémon preparada para análisis."
     columns:
       - name: pokemon_id
-        description: "Identificador del Pokémon."
+        description: "Identificador único del Pokémon."
         data_tests:
           - not_null
           - unique
+      - name: pokemon_name
+        description: "Nombre del Pokémon."
+      - name: height_cm
+        description: "Altura en centímetros."
+      - name: weight_kg
+        description: "Peso en kilogramos."
+      - name: base_experience
+        description: "Experiencia base que otorga el Pokémon al ser derrotado."
+      - name: size_category
+        description: "Tamaño: Pequeno (hasta 50 cm), Mediano (hasta 150 cm) o Grande (más de 150 cm)."
+        data_tests:
+          - dbt_expectations.expect_column_values_to_be_in_set:
+              arguments:
+                value_set: ['Pequeno', 'Mediano', 'Grande']
+      - name: experience_category
+        description: "Experiencia: Baja (hasta 50), Media (hasta 100) o Alta (más de 100). Vacía si no hay experiencia base."
+      - name: is_default
+        description: "Indica si es la forma principal de su especie."
+      - name: extracted_at
+        description: "Fecha y hora en que Airbyte extrajo el registro."

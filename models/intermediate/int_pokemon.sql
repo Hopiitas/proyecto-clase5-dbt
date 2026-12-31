@@ -28,6 +28,7 @@ transformed AS (
         END AS size_category,
 
         CASE
+            WHEN base_experience IS NULL THEN NULL
             WHEN base_experience <= 50 THEN 'Baja'
             WHEN base_experience <= 100 THEN 'Media'
             ELSE 'Alta'
