@@ -64,6 +64,9 @@ Resultado de `dbt build`: 22 elementos aprobados (4 modelos y 18 pruebas), sin e
 proyecto_clase5/
 │
 ├── analyses/
+├── capturas/
+│   ├── dag.png
+│   └── documentacion_mart_pokemon.png
 ├── macros/
 ├── models/
 │   ├── _sources.yml
@@ -108,6 +111,14 @@ dbt docs serve
 ## 8. Documentación
 
 Las fuentes se describen en `_sources.yml`, y los modelos y sus columnas en `schema.yml`. La documentación generada mediante `dbt docs` permite consultar los modelos, las fuentes, las pruebas y sus dependencias a través del DAG.
+
+### DAG del proyecto
+
+![DAG del proyecto](capturas/dag.png)
+
+### Documentación de mart_pokemon
+
+![Documentación de mart_pokemon](capturas/documentacion_mart_pokemon.png)
 
 ## 9. Alcance y limitaciones
 
